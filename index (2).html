@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refer & Earn - CIF GAJU.COM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --gray: #6c757d;
+            --facebook: #3b5998;
+        }
+        
+        body {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 70px 0 70px 0;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+            padding: 15px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 3px;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .header-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .signup-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .login-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .back-button {
+            position: absolute;
+            left: 15px;
+            top: 100px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 101;
+            display: none;
+        }
+        
+        .content {
+            margin-top: 20px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: none;
+            position: relative;
+        }
+        
+        #home-section {
+            display: block;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .balance-card {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .balance-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .balance-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            background: var(--light);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .referral-link-container {
+            background: var(--light);
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .referral-link {
+            font-size: 0.9rem;
+            color: var(--dark);
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+        
+        .referral-link i {
+            color: var(--primary);
+            margin-right: 5px;
+        }
+        
+        .referral-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .referral-actions button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .referral-actions button i {
+            margin-right: 5px;
+        }
+        
+        .tips-container {
+            margin: 20px 0;
+        }
+        
+        .tip-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .tip-content {
+            flex: 1;
+            position: relative;
+        }
+        
+        .tip-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .tip-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .referral-image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            height: 160px;
+            object-fit: cover;
+        }
+        
+        .earning-steps {
+            margin: 20px 0;
+        }
+        
+        .step-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .step-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .user-details {
+            margin-top: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        
+        .user-id {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .info-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-title {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .nav-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+        }
+        
+        .back-btn {
+            background: var(--gray);
+            margin-top: 10px;
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        
+        .withdraw-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .auth-form {
+            margin-top: 20px;
+        }
+        
+        .auth-alternative {
+            text-align: center;
+            margin: 20px 0;
+            color: var(--dark);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .auth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .fb-auth {
+            background: var(--facebook);
+            color: white;
+        }
+        
+        .google-auth {
+            background: white;
+            color: #757575;
+            border: 1px solid #ddd;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #ddd;
+        }
+        
+        .divider-text {
+            padding: 0 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .modal h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .modal-confirm {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .modal-cancel {
+            background: var(--gray);
+            color: white;
+        }
+        
+        .bank-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .bank-option {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bank-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .bank-option.selected {
+            border-color: var(--primary);
+            background: rgba(78, 84, 200, 0.1);
+        }
+        
+        .login-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .social-login-container {
+            margin-top: 20px;
+        }
+        
+        .google-login-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #757575;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: 100;
+            cursor: pointer;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        
+        .google-login-btn img {
+            width: 20px;
+            margin-right: 10px;
+        }
+        
+        .recharge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .recharge-option {
+            background: var(--light);
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px 5px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .recharge-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .recharge-option.selected {
+            border-color: var(--primary);
+            background: rgba(78, 84, 200, 0.1);
+        }
+        
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .payment-option {
+            background: var(--light);
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(78, 84, 200, 0.1);
+        }
+        
+        .payment-option img {
+            height: 30px;
+            margin-bottom: 5px;
+        }
+        
+        .payment-option span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .earning-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .earning-image {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 120px;
+        }
+        
+        .earning-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* New styles for QR Code Modal */
+        #qr-code-modal .modal-content {
+            text-align: center;
+        }
+        
+        #qr-code-modal img {
+            width: 180px;
+            height: 180px;
+            margin: 15px auto;
+        }
+
+        #qr-code-modal .upi-id {
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary);
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .payment-status {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .payment-status.success {
+            color: var(--success);
+        }
+        
+        .payment-status.failed {
+            color: var(--accent);
+        }
+        
+        .payment-status-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="back-button" id="back-button" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="header-content">
+            <h1>Refer & Earn</h1>
+            <div class="subtitle">CIF GAJU.COM</div>
+        </div>
+        <div class="header-buttons">
+            <button class="header-btn signup-btn" onclick="showSection('signup-section')">Signup</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            <div id="home-section" class="section">
+                <div class="balance-card">
+                    <div class="balance-label">Your Balance</div>
+                    <div class="balance-amount">₹<span id="user-balance">1,250</span></div>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="showSection('recharge-section')">Add Money</button>
+                        <button class="action-btn" onclick="showWithdrawOptions()">Withdraw</button>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">Your Referral Link</h2>
+                <div class="referral-link-container">
+                    <div class="referral-link">
+                        <i class="fas fa-link"></i>
+                        <span id="referral-link">https://cifgaju.com/signup?ref=REF2023XYZ</span>
+                    </div>
+                    <div class="referral-actions">
+                        <button onclick="copyReferralLink()">
+                            <i class="fas fa-copy"></i> Copy Link
+                        </button>
+                        <button onclick="shareReferral()">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+                </div>
+                
+                <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHJlZmVycmFsfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80" alt="Refer and Earn" class="referral-image">
+                
+                <h2 class="section-title">Referral Tips</h2>
+                <div class="tips-container">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="tip-content">
+                            <div class="tip-title">Share on Social Media</div>
+                            <div class="tip-description">Post your referral link on Facebook, WhatsApp, and Instagram</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="tip-content">
+                            <div class="tip-title">Tell Friends & Family</div>
+                            <div class="tip-description">People you know are more likely to use your referral code</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="tip-content">
+                            <div class="tip-title">Highlight the Benefits</div>
+                            <div class="tip-description">Explain what friends will get when they use your link</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">How to Earn More</h2>
+                <div class="earning-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Share Your Link</div>
+                            <div class="step-description">Send your referral link to friends and contacts</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">They Sign Up</div>
+                            <div class="step-description">Friends sign up using your referral link</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">They Recharge</div>
+                            <div class="step-description">Your friends make their first recharge</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">You Earn 20%</div>
+                            <div class="step-description">You get 20% of their first recharge amount</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="section-title">Earning Opportunities</h2>
+                <div class="earning-images">
+                    <div class="earning-image">
+                        <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGVhcm5pbmclMjBtb25leXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Earn Money">
+                    </div>
+                    <div class="earning-image">
+                        <img src="https://images.unsplash.com/photo-1613243555978-636c48dc653c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGVhcm4lMjBtb25leXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Earn Cash">
+                    </div>
+                    <div class="earning-image">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVmZXJyYWwlMjByZXdhcmR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=80" alt="Referral Rewards">
+                    </div>
+                    <div class="earning-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGVhcm5pbmclMjByZXdhcmRzfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80" alt="Earning Rewards">
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="shareReferral()">
+                    <i class="fas fa-share-alt"></i> Share Your Link Now
+                </button>
+            </div>
+            
+            <div id="recharge-section" class="section">
+                <h2 class="section-title">Recharge Your Wallet</h2>
+                
+                <div class="recharge-grid">
+                    <div class="recharge-option" onclick="selectAmount(200)">₹200</div>
+                    <div class="recharge-option" onclick="selectAmount(500)">₹500</div>
+                    <div class="recharge-option" onclick="selectAmount(1000)">₹1000</div>
+                    <div class="recharge-option" onclick="selectAmount(1500)">₹1500</div>
+                    <div class="recharge-option" onclick="selectAmount(2000)">₹2000</div>
+                    <div class="recharge-option" onclick="selectAmount(2500)">₹2500</div>
+                    <div class="recharge-option" onclick="selectAmount(3000)">₹3000</div>
+                    <div class="recharge-option" onclick="selectAmount(3500)">₹3500</div>
+                    <div class="recharge-option" onclick="selectAmount(4000)">₹4000</div>
+                    <div class="recharge-option" onclick="selectAmount(4500)">₹4500</div>
+                    <div class="recharge-option" onclick="selectAmount(5000)">₹5000</div>
+                </div>
+                
+                <div class="selected-amount">
+                    <div class="info-title">Selected Amount</div>
+                    <div class="info-value" id="selected-amount">₹0</div>
+                </div>
+                
+                <h3 class="section-title">Select Payment Method</h3>
+                <div class="payment-grid">
+                    <div class="payment-option" onclick="selectPayment('phonepe')">
+                        <img src="https://logos-download.com/wp-content/uploads/2021/01/PhonePe_Logo_icon.png" alt="PhonePe">
+                        <span>PhonePe</span>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('gpay')">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Pay_%28GPay%29_Logo.svg/640px-Google_Pay_%28GPay%29_Logo.svg.png" alt="Google Pay">
+                        <span>Google Pay</span>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="processPayment()">
+                    Pay Now
+                </button>
+            </div>
+            
+            <div id="withdraw-section" class="section">
+                <h2 class="section-title">Withdraw Funds</h2>
+                
+                <div class="form-group">
+                    <label for="withdraw-amount">Amount (Minimum ₹2500)</label>
+                    <input type="number" id="withdraw-amount" placeholder="2500" min="2500">
+                </div>
+                
+                <h3 class="section-title">Select Bank</h3>
+                <div class="bank-options">
+                    <div class="bank-option" onclick="selectBank('hdfc')">
+                        HDFC Bank
+                    </div>
+                    <div class="bank-option" onclick="selectBank('icici')">
+                        ICICI Bank
+                    </div>
+                    <div class="bank-option" onclick="selectBank('sbi')">
+                        SBI
+                    </div>
+                    <div class="bank-option" onclick="selectBank('axis')">
+                        Axis Bank
+                    </div>
+                </div>
+                
+                <div id="bank-details">
+                    <div class="form-group">
+                        <label for="bank-name">Bank Name</label>
+                        <input type="text" id="bank-name" placeholder="Enter bank name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="account-number">Account Number</label>
+                        <input type="text" id="account-number" placeholder="Enter account number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm-account">Confirm Account Number</label>
+                        <input type="text" id="confirm-account" placeholder="Confirm account number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ifsc-code">IFSC Code</label>
+                        <input type="text" id="ifsc-code" placeholder="Enter IFSC code">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="account-holder">Account Holder Name</label>
+                        <input type="text" id="account-holder" placeholder="Enter account holder name">
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="withdrawFunds()">
+                    Withdraw
+                </button>
+            </div>
+            
+            <div id="mine-section" class="section">
+                <h2 class="section-title">My Account</h2>
+                
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <div class="user-name" id="user-name">Guest User</div>
+                        <div class="user-id" id="user-id">ID: Not logged in</div>
+                    </div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-title">Wallet Balance</div>
+                    <div class="info-value">₹<span id="wallet-balance">1,250</span></div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-title">Total Earnings</div>
+                    <div class="info-value">₹<span id="total-earnings">3,500</span></div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-title">Successful Referrals</div>
+                    <div class="info-value"><span id="referral-count">6</span> friends</div>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-title">Pending Withdrawal</div>
+                    <div class="info-value">₹<span id="pending-withdrawal">500</span></div>
+                </div>
+                
+                <div class="login-container" id="login-container">
+                    <button class="btn back-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <div id="signup-section" class="section">
+                <h2 class="section-title">Create Account</h2>
+                
+                <div class="auth-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">Create Password</label>
+                        <input type="password" id="signup-password" placeholder="Create a password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" placeholder="Confirm your password">
+                    </div>
+                    <div class="form-group">
+    <label for="referral-code">Referral Code (Optional)</label>
+    <input type="text" id="referral-code" placeholder="Enter referral code">
+</div>
+                    
+                    <button class="btn" onclick="signup()">
+                        Signup
+                    </button>
+                    
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-text">Or continue with</div>
+                        <div class="divider-line"></div>
+                    </div>
+                    
+                    <div class="social-login-container">
+                        <button class="auth-btn fb-auth" onclick="handleFacebookLogin()">
+                            <i class="fab fa-facebook-f"></i> Login with Facebook
+                        </button>
+                        
+                        <div id="google-signin-button" class="google-login-btn" onclick="handleGoogleLogin()">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google logo">
+                            Sign in with Google
+                        </div>
+                    </div>
+                    
+                    <div class="auth-alternative">
+                        Already have an account? <a href="#" onclick="showSection('login-section')">Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="login-section" class="section">
+                <h2 class="section-title">Login to Your Account</h2>
+                
+                <div class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password">
+                    </div>
+                    
+                    <button class="btn" onclick="login()">
+                        Login
+                    </button>
+                    
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-text">Or continue with</div>
+                        <div class="divider-line"></div>
+                    </div>
+                    
+                    <div class="social-login-container">
+                        <button class="auth-btn fb-auth" onclick="handleFacebookLogin()">
+                            <i class="fab fa-facebook-f"></i> Login with Facebook
+                        </button>
+                        
+                        <div id="google-signin-button-login" class="google-login-btn" onclick="handleGoogleLogin()">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google logo">
+                            Login with Google
+                        </div>
+                    </div>
+                    
+                    <div class="auth-alternative">
+                        Don't have an account? <a href="#" onclick="showSection('signup-section')">Signup</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="withdraw-modal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Withdrawal</h3>
+            <p>You are about to withdraw ₹<span id="modal-amount">0</span> to your bank account</p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-cancel" onclick="closeModal('withdraw-modal')">Cancel</button>
+                <button class="modal-btn modal-confirm" onclick="confirmWithdrawal()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="qr-code-modal" class="modal">
+        <div class="modal-content">
+            <h3>Scan to Pay</h3>
+            <p>Please open <span id="payment-app-name"></span> on your phone and scan the QR code to complete the payment.</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=dummyupi@example&pn=CIFGAJU&am=100" alt="QR Code" id="upi-qr-code">
+            <div class="upi-id" id="qr-upi-id">cifgaju@icici</div>
+            <button class="btn back-btn" onclick="closeModal('qr-code-modal')">Close</button>
+        </div>
+    </div>
+
+    <div id="payment-processing-modal" class="modal">
+        <div class="modal-content">
+            <h3>Processing Payment</h3>
+            <div class="spinner"></div>
+            <p>Please wait while we process your payment...</p>
+        </div>
+    </div>
+
+    <div id="payment-success-modal" class="modal">
+        <div class="modal-content">
+            <div class="payment-status success">
+                <div class="payment-status-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Payment Successful!</h3>
+                <p>Your wallet has been credited with ₹<span id="success-amount">0</span></p>
+                <p>Transaction ID: <span id="transaction-id">N/A</span></p>
+            </div>
+            <button class="btn" onclick="closeModal('payment-success-modal')">Done</button>
+        </div>
+    </div>
+
+    <div id="payment-failed-modal" class="modal">
+        <div class="modal-content">
+            <div class="payment-status failed">
+                <div class="payment-status-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <h3>Payment Failed</h3>
+                <p id="failure-reason">We couldn't process your payment. Please try again.</p>
+            </div>
+            <button class="btn" onclick="closeModal('payment-failed-modal')">Try Again</button>
+        </div>
+    </div>
+
+    <div class="nav-bottom">
+        <a href="#" class="nav-item active" onclick="showSection('home-section')">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('recharge-section')">
+            <i class="fas fa-money-bill-alt"></i>
+            <span>Recharge</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('withdraw-section')">
+            <i class="fas fa-rupee-sign"></i>
+            <span>Withdraw</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('mine-section')">
+            <i class="fas fa-user"></i>
+            <span>Mine</span>
+        </a>
+    </div>
+
+    <script>
+        // User data
+        let userData = {
+            balance: 1250,
+            referralEarnings: 1250,
+            successfulReferrals: 6,
+            pendingReferrals: 2,
+            totalEarnings: 3500,
+            pendingWithdrawal: 500,
+            isLoggedIn: false,
+            name: "Guest User",
+            id: "Not logged in",
+            referralCode: "REF2023XYZ",
+            referralLink: "https://cifgaju.com/signup?ref=REF2023XYZ"
+        };
+        
+        let selectedAmount = 0;
+        let selectedPayment = '';
+        let selectedBank = '';
+        let currentSection = 'home-section';
+        let previousSection = 'home-section';
+        
+        // Backend API URL (Replace with your actual backend URL)
+        const API_BASE_URL = 'https://your-backend-domain.com/api';
+        
+        // Function to show specific section and hide others
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show the requested section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Set the appropriate nav item as active
+            if (sectionId === 'home-section') {
+                document.querySelectorAll('.nav-item')[0].classList.add('active');
+                document.getElementById('back-button').style.display = 'none';
+            } else if (sectionId === 'recharge-section') {
+                document.querySelectorAll('.nav-item')[1].classList.add('active');
+                document.getElementById('back-button').style.display = 'block';
+            } else if (sectionId === 'withdraw-section') {
+                document.querySelectorAll('.nav-item')[2].classList.add('active');
+                document.getElementById('back-button').style.display = 'block';
+            } else if (sectionId === 'mine-section') {
+                document.querySelectorAll('.nav-item')[3].classList.add('active');
+                document.getElementById('back-button').style.display = 'block';
+            } else {
+                document.getElementById('back-button').style.display = 'block';
+            }
+            
+            // Update section history
+            previousSection = currentSection;
+            currentSection = sectionId;
+        }
+        
+        // Function to go back to previous section
+        function goBack() {
+            if (previousSection === currentSection) {
+                showSection('home-section');
+            } else {
+                showSection(previousSection);
+            }
+        }
+        
+        // Function to show withdraw options
+        function showWithdrawOptions() {
+            if (!userData.isLoggedIn) {
+                alert('Please login to withdraw funds');
+                showSection('login-section');
+                return;
+            }
+            
+            showSection('withdraw-section');
+        }
+        
+        // Function to copy referral link
+        function copyReferralLink() {
+            if (!userData.isLoggedIn) {
+                alert('Please login to access your referral link');
+                showSection('login-section');
+                return;
+            }
+            
+            navigator.clipboard.writeText(userData.referralLink).then(() => {
+                alert('Referral link copied to clipboard');
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        }
+        
+        // Function to share referral
+        function shareReferral() {
+            if (!userData.isLoggedIn) {
+                alert('Please login to share your referral link');
+                showSection('login-section');
+                return;
+            }
+            
+            const shareText = `Join me on CIF GAJU.COM! Use my referral link ${userData.referralLink} to get bonus cash on your first recharge!`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        // Function to select recharge amount
+        function selectAmount(amount) {
+            selectedAmount = amount;
+            document.getElementById('selected-amount').textContent = `₹${amount}`;
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.recharge-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.target.classList.add('selected');
+        }
+        
+        // Function to select payment method
+        function selectPayment(method) {
+            selectedPayment = method;
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.target.classList.add('selected');
+        }
+        
+        // Function to select bank
+        function selectBank(bank) {
+            selectedBank = bank;
+            document.getElementById('bank-name').value = bank.toUpperCase() + ' Bank';
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.bank-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.target.classList.add('selected');
+        }
+        
+        // Function to process payment
+        async function processPayment() {
+    if (selectedAmount === 0) {
+        alert('Please select a recharge amount');
+        return;
+    }
+    if (!userData.isLoggedIn) {
+        alert('Please login to recharge your wallet');
+        showSection('login-section');
+        return;
+    }
+    
+    const response = await fetch("http://localhost:5000/create-recharge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: selectedAmount, userId: userData.id })
+    });
+    
+    const data = await response.json();
+    if (data.success) {
+        // Deep Link to PhonePe UPI
+        window.location.href = data.paymentUrl;
+        
+        alert("Redirecting to PhonePe... After payment success, wallet will be updated automatically.");
+    } else {
+        alert("Error creating recharge: " + data.message);
+    }
+}
+        // Helper function to reset recharge form
+        function resetRechargeForm() {
+            selectedAmount = 0;
+            selectedPayment = '';
+            document.getElementById('selected-amount').textContent = '₹0';
+            document.querySelectorAll('.recharge-option, .payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+        }
+        
+        // Function to withdraw funds
+        async function withdrawFunds() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            const bankName = document.getElementById('bank-name').value;
+            const accountNumber = document.getElementById('account-number').value;
+            const confirmAccount = document.getElementById('confirm-account').value;
+            const ifscCode = document.getElementById('ifsc-code').value;
+            const accountHolder = document.getElementById('account-holder').value;
+            
+            if (!amount || amount < 2500) {
+                alert('Minimum withdrawal amount is ₹2500');
+                return;
+            }
+            
+            if (amount > userData.balance) {
+                alert('Insufficient balance for this withdrawal');
+                return;
+            }
+            
+            if (!bankName) {
+                alert('Please select a bank');
+                return;
+            }
+            
+            if (!accountNumber || accountNumber.length < 9) {
+                alert('Please enter a valid account number');
+                return;
+            }
+            
+            if (accountNumber !== confirmAccount) {
+                alert('Account numbers do not match');
+                return;
+            }
+            
+            if (!ifscCode || ifscCode.length < 11) {
+                alert('Please enter a valid IFSC code');
+                return;
+            }
+            
+            if (!accountHolder) {
+                alert('Please enter account holder name');
+                return;
+            }
+            
+            // Show withdrawal confirmation modal
+            document.getElementById('modal-amount').textContent = amount;
+            showModal('withdraw-modal');
+        }
+        
+        // Function to confirm withdrawal
+        async function confirmWithdrawal() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            const bankName = document.getElementById('bank-name').value;
+            const accountNumber = document.getElementById('account-number').value;
+            const ifscCode = document.getElementById('ifsc-code').value;
+            const accountHolder = document.getElementById('account-holder').value;
+            
+            closeModal('withdraw-modal');
+            
+            try {
+                // In a real implementation, you would call your backend API
+                // For now, we'll simulate the API call
+                
+                // This would be the actual API call:
+                /*
+                const response = await fetch(`${API_BASE_URL}/payments/withdraw`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        amount,
+                        bankDetails: {
+                            bankName,
+                            accountNumber,
+                            ifscCode,
+                            accountHolder
+                        }
+                    })
+                });
+                
+                const data = await response.json();
+                */
+                
+                // Simulate API response
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                const data = {
+                    success: true,
+                    message: `Withdrawal request of ₹${amount} has been initiated!`
+                };
+                
+                if (data.success) {
+                    alert(data.message);
+                    
+                    // Update user data
+                    userData.balance -= amount;
+                    userData.pendingWithdrawal += amount;
+                    updateUI();
+                    
+                    // Reset form
+                    document.getElementById('withdraw-amount').value = '';
+                    document.getElementById('bank-name').value = '';
+                    document.getElementById('account-number').value = '';
+                    document.getElementById('confirm-account').value = '';
+                    document.getElementById('ifsc-code').value = '';
+                    document.getElementById('account-holder').value = '';
+                    document.querySelectorAll('.bank-option').forEach(option => {
+                        option.classList.remove('selected');
+                    });
+                    
+                    // Return to home section
+                    showSection('home-section');
+                } else {
+                    alert('Withdrawal failed: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Withdrawal error:', error);
+                alert('Withdrawal failed. Please try again.');
+            }
+        }
+        
+        // Function to show modal
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        // Function to close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Function to update UI with current user data
+        function updateUI() {
+            document.getElementById('user-balance').textContent = userData.balance.toLocaleString('en-IN');
+            document.getElementById('wallet-balance').textContent = userData.balance.toLocaleString('en-IN');
+            document.getElementById('total-earnings').textContent = userData.totalEarnings.toLocaleString('en-IN');
+            document.getElementById('referral-count').textContent = userData.successfulReferrals;
+            document.getElementById('pending-withdrawal').textContent = userData.pendingWithdrawal.toLocaleString('en-IN');
+            document.getElementById('referral-link').textContent = userData.referralLink;
+            
+            // Update user info if logged in
+            if (userData.isLoggedIn) {
+                document.getElementById('user-name').textContent = userData.name;
+                document.getElementById('user-id').textContent = 'ID: ' + userData.id;
+                document.getElementById('login-container').style.display = 'block';
+            } else {
+                document.getElementById('user-name').textContent = "Guest User";
+                document.getElementById('user-id').textContent = 'ID: Not logged in';
+                document.getElementById('login-container').style.display = 'block';
+            }
+        }
+        
+        // Function to handle signup
+        async function signup() {
+            const fullName = document.getElementById('full-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (!fullName || !email || !password || !confirmPassword) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            try {
+                // In a real implementation, you would call your backend API
+                // For now, we'll simulate the API call
+                
+                // This would be the actual API call:
+                /*
+                const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: fullName,
+                        email,
+                        password
+                    })
+                });
+                
+                const data = await response.json();
+                */
+                
+                // Simulate API response
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                const data = {
+                    success: true,
+                    message: 'Signup successful! Welcome to CIF GAJU.COM',
+                    user: {
+                        name: fullName,
+                        email,
+                        id: email.substring(0, 8),
+                        referralCode: 'REF' + Math.random().toString(36).substring(2, 10).toUpperCase(),
+                        balance: 0,
+                        totalEarnings: 0,
+                        successfulReferrals: 0,
+                        pendingWithdrawal: 0
+                    },
+                    token: 'mock-jwt-token'
+                };
+                
+                if (data.success) {
+                    alert(data.message);
+                    
+                    // Update user data
+                    userData.isLoggedIn = true;
+                    userData.name = data.user.name;
+                    userData.id = data.user.id;
+                    userData.referralCode = data.user.referralCode;
+                    userData.referralLink = `https://cifgaju.com/signup?ref=${data.user.referralCode}`;
+                    userData.balance = data.user.balance;
+                    userData.totalEarnings = data.user.totalEarnings;
+                    userData.successfulReferrals = data.user.successfulReferrals;
+                    userData.pendingWithdrawal = data.user.pendingWithdrawal;
+                    
+                    // Store token in localStorage
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(userData));
+                    
+                    // Update UI
+                    updateUI();
+                    
+                    // Redirect to home
+                    showSection('home-section');
+                } else {
+                    alert('Signup failed: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Signup error:', error);
+                alert('Signup failed. Please try again.');
+            }
+        }
+        
+        // Function to handle login
+        async function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                alert('Please enter email and password');
+                return;
+            }
+            
+            try {
+                // In a real implementation, you would call your backend API
+                // For now, we'll simulate the API call
+                
+                // This would be the actual API call:
+                /*
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+                
+                const data = await response.json();
+                */
+                
+                // Simulate API response
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                const data = {
+                    success: true,
+                    message: 'Login successful! Welcome back to CIF GAJU.COM',
+                    user: {
+                        name: email.split('@')[0],
+                        email,
+                        id: email.substring(0, 8),
+                        referralCode: 'REF2023XYZ',
+                        balance: 1250,
+                        totalEarnings: 3500,
+                        successfulReferrals: 6,
+                        pendingWithdrawal: 500
+                    },
+                    token: 'mock-jwt-token'
+                };
+                
+                if (data.success) {
+                    alert(data.message);
+                    
+                    // Update user data
+                    userData.isLoggedIn = true;
+                    userData.name = data.user.name;
+                    userData.id = data.user.id;
+                    userData.referralCode = data.user.referralCode;
+                    userData.referralLink = `https://cifgaju.com/signup?ref=${data.user.referralCode}`;
+                    userData.balance = data.user.balance;
+                    userData.totalEarnings = data.user.totalEarnings;
+                    userData.successfulReferrals = data.user.successfulReferrals;
+                    userData.pendingWithdrawal = data.user.pendingWithdrawal;
+                    
+                    // Store token in localStorage
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(userData));
+                    
+                    // Update UI
+                    updateUI();
+                    
+                    // Redirect to home
+                    showSection('home-section');
+                } else {
+                    alert('Login failed: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Login failed. Please try again.');
+            }
+        }
+        
+        // Function to handle logout
+        function logout() {
+            userData.isLoggedIn = false;
+            userData.name = "Guest User";
+            userData.id = "Not logged in";
+            
+            // Remove token from localStorage
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            
+            // Update UI
+            updateUI();
+            
+            // Redirect to home
+            showSection('home-section');
+        }
+
+        // Function to handle Facebook login (Simulated)
+        async function handleFacebookLogin() {
+            alert('Simulating Facebook login... In a real app, this would redirect you to Facebook for authentication.');
+
+            try {
+                // In a real implementation, you would call your backend API
+                // For now, we'll simulate the API call
+                
+                // Simulate a successful API response
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                const data = {
+                    success: true,
+                    user: {
+                        name: 'Facebook User',
+                        id: '10156948',
+                        referralCode: 'REF2023XYZ',
+                        balance: 1250,
+                        totalEarnings: 3500,
+                        successfulReferrals: 6,
+                        pendingWithdrawal: 500
+                    },
+                    token: 'mock-jwt-token-facebook'
+                };
+                
+                if (data.success) {
+                    userData.isLoggedIn = true;
+                    userData.name = data.user.name;
+                    userData.id = data.user.id;
+                    userData.referralCode = data.user.referralCode;
+                    userData.referralLink = `https://cifgaju.com/signup?ref=${data.user.referralCode}`;
+                    userData.balance = data.user.balance;
+                    userData.totalEarnings = data.user.totalEarnings;
+                    userData.successfulReferrals = data.user.successfulReferrals;
+                    userData.pendingWithdrawal = data.user.pendingWithdrawal;
+                    
+                    // Store token in localStorage
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(userData));
+                    
+                    updateUI();
+                    showSection('home-section');
+                    alert(`Login successful with Facebook! Welcome ${data.user.name}`);
+                } else {
+                    alert('Facebook login failed');
+                }
+            } catch (error) {
+                console.error('Facebook login error:', error);
+                alert('Facebook login failed. Please try again.');
+            }
+        }
+
+        // Function to handle Google login (Simulated)
+        async function handleGoogleLogin() {
+            alert('Simulating Google login... In a real app, this would open a Google sign-in pop-up.');
+            
+            try {
+                // In a real implementation, you would call your backend API
+                // For now, we'll simulate the API call
+                
+                // Simulate a successful API response
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                const data = {
+                    success: true,
+                    user: {
+                        name: 'Google User',
+                        id: '10928374',
+                        referralCode: 'REF2023XYZ',
+                        balance: 1250,
+                        totalEarnings: 3500,
+                        successfulReferrals: 6,
+                        pendingWithdrawal: 500
+                    },
+                    token: 'mock-jwt-token-google'
+                };
+                
+                if (data.success) {
+                    userData.isLoggedIn = true;
+                    userData.name = data.user.name;
+                    userData.id = data.user.id;
+                    userData.referralCode = data.user.referralCode;
+                    userData.referralLink = `https://cifgaju.com/signup?ref=${data.user.referralCode}`;
+                    userData.balance = data.user.balance;
+                    userData.totalEarnings = data.user.totalEarnings;
+                    userData.successfulReferrals = data.user.successfulReferrals;
+                    userData.pendingWithdrawal = data.user.pendingWithdrawal;
+                    
+                    // Store token in localStorage
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(userData));
+                    
+                    updateUI();
+                    showSection('home-section');
+                    alert(`Login successful with Google! Welcome ${data.user.name}`);
+                } else {
+                    alert('Google login failed');
+                }
+            } catch (error) {
+                console.error('Google login error:', error);
+                alert('Google login failed. Please try again.');
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for referral code in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = urlParams.get('ref');
+            
+            if (refCode) {
+                alert(`You were referred by someone with code: ${refCode}. You'll get extra benefits on your first recharge!`);
+            }
+            
+            // Check if user data exists in localStorage
+            const savedUser = localStorage.getItem('user');
+            if (savedUser) {
+                userData = JSON.parse(savedUser);
+            }
+            
+            // Initialize UI
+            updateUI();
+            
+            // Set home as active by default
+            showSection('home-section');
+        });
+    </script>
+</body>
+</html>
